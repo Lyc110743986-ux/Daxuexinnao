@@ -1,0 +1,9 @@
+work/
+outputs/
+.impeccable/
+*.keystore
+*.apk
+*.zip
+Thumbs.db
+.DS_Store
+
