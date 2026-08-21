@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>大学行囊 · 离线清单</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="compact.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">行</span><div><strong>大学行囊</strong><small>离线开学清单</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="home"><span>⌂</span>总览</button>
+        <button class="nav-item" data-view="checklist"><span>✓</span>必带清单</button>
+        <button class="nav-item" data-view="guide"><span>!</span>注意事项</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span>数据与设置</button>
+      </nav>
+      <div class="privacy-card"><span class="privacy-dot"></span><div><b>完全离线</b><small>所有数据只保存在当前设备</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1 id="pageTitle">开学准备总览</h1><p id="pageSubtitle">收好每一件重要的东西，也收好出发的心情。</p></div>
+        <button class="primary" id="quickAdd">＋ 添加物品</button>
+      </header>
+
+      <section id="homeView" class="view active"></section>
+
+      <section id="checklistView" class="view">
+        <div class="toolbar panel">
+          <label class="search"><span>⌕</span><input id="searchInput" placeholder="搜索物品或备注" /></label>
+          <div class="filters" id="filters">
+            <button class="chip active" data-filter="all">全部</button>
+            <button class="chip" data-filter="todo">未完成</button>
+            <button class="chip" data-filter="must">必须</button>
+            <button class="chip" data-filter="custom">自定义</button>
+            <button class="chip" data-filter="carry">随身</button>
+          </div>
+          <button class="secondary" id="addCategory">＋ 新建分类</button>
+        </div>
+        <div id="checklistContent"></div>
+      </section>
+
+      <section id="guideView" class="view"></section>
+
+      <section id="settingsView" class="view"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <div class="dialog-head"><div><small id="dialogEyebrow">自定义清单</small><h2 id="dialogTitle">添加物品</h2></div><button type="button" class="icon-btn" aria-label="关闭" onclick="document.querySelector('#itemDialog').close()">×</button></div>
+      <input type="hidden" id="editItemId" />
+      <label>物品名称<input required maxlength="30" id="itemName" placeholder="例如：实验服" /></label>
+      <div class="form-grid">
+        <label>所属分类<select id="itemCategory"></select></label>
+        <label>建议数量<input id="itemQuantity" maxlength="10" value="1件" /></label>
+        <label>重要程度<select id="itemPriority"><option value="must">必须</option><option value="suggested" selected>建议</option><option value="optional">按需</option></select></label>
+        <label>准备方式<select id="itemMethod"><option value="carry">随身携带</option><option value="luggage" selected>放入行李箱</option><option value="buy">到校购买</option><option value="share">舍友合买</option><option value="school">学校可能提供</option></select></label>
+      </div>
+      <label>提醒说明<textarea id="itemNote" maxlength="100" placeholder="可填写尺寸、型号或提醒"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" onclick="document.querySelector('#itemDialog').close()">取消</button><button type="submit" value="default" class="primary">保存物品</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="categoryDialog">
+    <form method="dialog" id="categoryForm">
+      <div class="dialog-head"><div><small>整理自己的大学生活</small><h2>新建分类</h2></div><button type="button" class="icon-btn" aria-label="关闭" onclick="document.querySelector('#categoryDialog').close()">×</button></div>
+      <label>分类名称<input required maxlength="20" id="categoryName" placeholder="例如：美术专业工具" /></label>
+      <label>分类说明<input maxlength="50" id="categoryNote" placeholder="例如：画材到校后按课程要求购买" /></label>
+      <div class="dialog-actions"><button type="button" class="secondary" onclick="document.querySelector('#categoryDialog').close()">取消</button><button type="submit" class="primary">创建分类</button></div>
+    </form>
+  </dialog>
+
+  <input type="file" id="importInput" accept="application/json" hidden />
+  <script src="app.js"></script>
+</body>
+</html>
+
